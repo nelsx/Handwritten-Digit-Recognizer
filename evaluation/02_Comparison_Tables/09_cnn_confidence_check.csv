@@ -1,6 +1,0 @@
-Model B - CNN confidence check,Value
-Mean confidence when correct,0.9971
-Mean confidence when wrong,0.7536
-Images with confidence < 0.90,97.0
-...of which wrong,25.0
-Accuracy on images with confidence >= 0.90 (%),99.8193

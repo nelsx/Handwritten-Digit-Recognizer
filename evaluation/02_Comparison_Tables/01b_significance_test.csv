@@ -1,6 +1,0 @@
-Item,Value
-Test,Two-proportion z-test on validation accuracy (unpaired)
-z statistic,9.73
-p-value (two-sided),2.20e-22
-Conclusion,Difference is statistically significant (p < 0.001)
-Note,"McNemar's paired test would be stronger but needs the ANN's per-image predictions (ann_val_predictions.npy), which were not in the Task 3 hand-over."
