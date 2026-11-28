@@ -1,0 +1,14 @@
+Metric,Model A - ANN,Model B - CNN,Difference (B - A),Better model
+Validation accuracy (%),97.7976,99.5238,1.7262,B
+95% CI lower (%),97.4612,99.3523,,-
+95% CI upper (%),98.0903,99.6501,,-
+"Correct predictions (of 8,400)",8215.0,8360.0,145.0,B
+Misclassified images,185.0,40.0,-145.0,B
+Error rate (%),2.2024,0.4762,-1.7262,B
+Macro precision,0.9779,0.9952,0.0174,B
+Macro recall,0.9777,0.9953,0.0176,B
+Macro F1-score,0.9777,0.9953,0.0175,B
+Weighted F1-score,0.978,0.9952,0.0173,B
+Validation loss (cross-entropy),0.086,0.017,-0.069,B
+Lowest per-digit F1,0.9631,0.9937,0.0306,B
+Lowest per-digit recall,0.9563,0.9908,0.0345,B

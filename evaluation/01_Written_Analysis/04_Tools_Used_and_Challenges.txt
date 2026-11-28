@@ -1,0 +1,51 @@
+
+
+TOOLS AND LIBRARIES
+---------------------------------------------------------------------------
+Python 3         - the comparison script (04_Code/task5_model_comparison.py)
+Pandas / NumPy   - loading Task 3 and Task 4 result files, building every comparison table
+Scikit-learn     - (in Tasks 3 and 4) the original classification reports and confusion
+                   matrices that this comparison is built on
+Matplotlib       - all 12 comparison figures in 03_Figures
+OpenPyXL         - the Excel workbook with every table on its own sheet
+
+No model was retrained for Task 5. The script only reads, checks, combines and plots the
+outputs of Tasks 3 and 4. To re-run it:
+    python task5_model_comparison.py "<Task 3 folder>" "<Task 4 folder>" "Task 5"
+
+
+CHALLENGES AND HOW WE HANDLED THEM
+---------------------------------------------------------------------------
+1. The ANN confusion matrix was only saved as a picture.
+   Task 3 saved ann_confusion_matrix.png but no CSV, and ann_val_predictions.npy was not in
+   the hand-over. We typed the matrix in from the image, then checked it automatically:
+   the totals match the support of each digit, and the precision, recall and F1 computed
+   from it match Task 3's classification report to 4 decimal places. The accuracy matches
+   ann_metrics.json exactly. (See 02_Comparison_Tables/00_data_integrity_checks.csv.)
+
+2. ANN training time was not recorded.
+   The ANN notebook does not time its training, unlike the CNN notebook. We reported it as
+   "not recorded" instead of guessing. To still compare cost, we calculated the
+   computation per image for both models from their architectures (0.57M vs 19.09M
+   operations).
+
+3. The ANN was never tested for robustness.
+   Only Task 4 ran the shifted/rotated digit test. Without the ANN model file we could not
+   run it ourselves. We marked the ANN as "not tested" in every table and figure and
+   explained the expected behaviour using Task 4's results for CNNs without augmentation.
+
+4. A paired significance test was not possible.
+   McNemar's test needs both models' predictions for each image. Without the ANN's
+   per-image predictions we used a two-proportion z-test plus 95% confidence intervals.
+   The gap is so large (145 images) that this does not affect the conclusion.
+
+5. Naming clash between the two teams.
+   Task 4 named its three CNN versions A, B and C, which clashes with "Model A / Model B".
+   In Task 5 we use "Model A - ANN" and "Model B - CNN" everywhere, and refer to Task 4's
+   versions as CNN v1, v2 and v3 (v3 = the final CNN).
+
+6. Making sure the comparison was fair.
+   Before comparing anything, we confirmed that both teams used the same 8,400 validation
+   images (same count per digit) and the same training settings. We also recomputed the
+   CNN's accuracy and confusion matrix from its per-image predictions file to make sure
+   Task 4's summary numbers were correct. They were.

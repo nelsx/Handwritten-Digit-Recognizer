@@ -1,0 +1,8 @@
+Measure,Model A - ANN,Model B - CNN
+Training time (final model),Not recorded by Task 3,"3.24 min (Colab T4 GPU, 30 epochs)"
+Time per epoch,Not recorded,6.5 s
+Epochs to finish,15,30
+Inference time per image,Not recorded,"0.164 ms (T4 GPU, batch 512)"
+Compute per image (relative),1x,34x
+Expected training cost,"Lower (fewer epochs, ~34x less compute per image)","Higher, but still only ~3 minutes"
+Practical for the Section 6 app?,Yes,Yes (0.16 ms per image is effectively instant)

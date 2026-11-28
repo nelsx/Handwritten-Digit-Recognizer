@@ -1,0 +1,12 @@
+Measure,Model A - ANN,Model B - CNN
+Training accuracy (%),99.72618818283081,99.785715341568
+Validation accuracy (%),97.79762029647827,99.52380657196045
+Gap train - val (percentage points),1.928567886352539,0.26190876960754395
+"Training loss (final, dropout off)",0.0095,
+Validation loss,0.08604003489017487,0.017001014202833176
+Epochs run,15,30
+Best epoch (weights kept),10,29
+Max epochs allowed,50,30
+Early stopping triggered?,Yes (patience 5),No - hit 30-epoch limit
+Regularisation used,"Dropout 0.3, early stopping, LR reduction","Dropout 0.25/0.5, batch norm, data augmentation, early stopping, LR reduction"
+Verdict,Mild overfitting (val loss flat from ~epoch 5 while train loss keeps falling),No overfitting; slight room left to train (best epoch 29 of 30)

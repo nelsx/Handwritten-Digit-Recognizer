@@ -1,0 +1,6 @@
+test_condition,CNN v1 - baseline (no aug.),CNN v2 - deeper (no aug.),Model B - CNN final (aug.),Model A - ANN,Drop vs original - Model B (pp)
+original,98.48,99.49,99.52,97.80,0.0
+shift ±2 px,92.27,98.46,99.63,not measured,0.11
+shift ±4 px,63.85,88.19,99.31,not measured,-0.21
+rotate ±15°,97.36,99.14,99.42,not measured,-0.1
+rotate ±25°,94.87,97.85,98.83,not measured,-0.69

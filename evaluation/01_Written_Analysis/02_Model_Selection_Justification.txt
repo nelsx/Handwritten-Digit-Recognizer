@@ -1,0 +1,83 @@
+
+
+SELECTED MODEL: Model B - the CNN (cnn_final.keras, from Task 4)
+
+
+HOW WE DECIDED
+---------------------------------------------------------------------------
+The group agreed to weigh the criteria in this order: accuracy metrics first, then
+robustness to messy user-drawn digits (because the model goes into the Section 6 app),
+then cost (training time, compute, size). The weights below reflect that order.
+
+Criterion                          Weight   Winner    Key evidence
+---------------------------------  ------   -------   ---------------------------------------
+Accuracy                           25%      B (CNN)   99.52% vs 97.80%; 40 vs 185 errors
+Precision / recall / F1 (macro)    20%      B (CNN)   F1 0.9953 vs 0.9777; wins all 10 digits
+Robustness (shift / rotation)      15%      B (CNN)   99.31% with 4-px shifts; ANN untested
+Confusion pattern                  10%      B (CNN)   worst pair 4 errors vs 14
+Overfitting / generalisation       10%      B (CNN)   gap 0.26 vs 1.93 points
+Training time / compute            10%      A (ANN)   ~34x less compute per image
+Model size / simplicity            10%      A (ANN)   567k vs 872k parameters
+---------------------------------  ------   -------
+TOTAL                              100%     Model B 80 - Model A 20
+
+[02_Comparison_Tables/11_decision_scorecard.csv, 03_Figures/Fig11_decision_scorecard.png]
+
+The CNN wins every quality criterion. The ANN wins only on cost, and the CNN's extra cost
+(about 3 minutes of training, 0.16 ms per prediction) has no practical effect on this
+project. The weights would have to put cost above all the quality measures combined
+before the ANN could come out ahead.
+
+
+WHY THE CNN
+---------------------------------------------------------------------------
+1. It is clearly more accurate, and the gap is not chance.
+   The CNN gets 8,360 of 8,400 validation images right against the ANN's 8,215, so it
+   removes 78% of the errors. The 95% confidence intervals (99.35-99.65% vs 97.46-98.09%)
+   do not overlap, and the z-test gives p < 0.001.
+
+2. It is better on every digit.
+   Higher F1 on all ten digits. Its weakest digit (F1 0.9937) beats the ANN's strongest
+   (0.9904). The ANN's problem digits (3, 5, 8, 9) improve the most.
+
+3. It fixes the ANN's specific weakness.
+   The ANN confuses look-alike digits: 3 as 5 (14 times), 4 as 9 (12), 3 as 2 (11). The CNN
+   brings each of these down to 1-3, because its convolution filters see local stroke shapes
+   that a flat pixel vector throws away.
+
+4. It generalises better.
+   Train-validation gap of 0.26 points against 1.93, and validation loss five times lower
+   (0.017 vs 0.086). The ANN is memorising part of its training set; the CNN is not.
+
+5. It is built for the app.
+   Users will not draw neat, centred MNIST digits. The CNN was trained with augmentation
+   and keeps 99.31% accuracy when digits are shifted by up to 4 pixels and 98.83% when
+   rotated by up to 25 degrees. The ANN has no mechanism for this. The evidence from Task 4
+   suggests it would lose a lot of accuracy on off-centre digits.
+
+6. Making the ANN bigger would not close the gap.
+   Task 3 tried five ANN designs. They all landed between 97.10% and 97.90%, and the
+   biggest one was not the best. The limit is the architecture, so more tuning of the ANN
+   would not catch up.
+
+
+WHAT THE ANN DOES BETTER (AND WHY IT DOESN'T CHANGE THE CHOICE)
+---------------------------------------------------------------------------
+- Cheaper: about 34x less computation per image and fewer epochs. But the CNN already
+  trains in ~3 minutes on free hardware and predicts in a fraction of a millisecond.
+- Smaller: 567k vs 872k parameters (~2.3 MB vs ~3.5 MB of weights). Both are tiny by
+  today's standards and both fit easily in a web or mobile app.
+- Simpler: easier to explain and to build. That makes it a useful baseline in the final
+  report, but not the model to deploy.
+
+If the app had to run on a very weak device with no GPU and many predictions per second,
+the ANN's cost advantage would matter. For one digit at a time, it doesn't.
+
+
+CAVEATS TO MENTION IN THE FINAL REPORT
+---------------------------------------------------------------------------
+- ANN robustness and ANN training time were not measured by Task 3. The robustness point
+  above is reasoned from the architecture and from Task 4's results on CNNs without
+  augmentation. Present it as an expectation, not a measured result.
+- Both scores come from the validation set, which both teams also used to pick their final
+  model. Both are slightly optimistic by a similar amount, so the comparison is still fair.

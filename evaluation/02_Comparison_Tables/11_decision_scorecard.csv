@@ -1,0 +1,9 @@
+Criterion,Weight_%,Winner,Evidence,Model A points,Model B points
+Accuracy,25,B,97.80% vs 99.52% (185 vs 40 errors),0,25
+Precision / recall / F1 (macro),20,B,F1 0.9777 vs 0.9953; CNN wins all 10 digits on F1,0,20
+Confusion pattern,10,B,Worst ANN pair 3>5 = 14 errors; worst CNN pair 8>9 = 4,0,10
+Robustness (shift / rotation),15,B,CNN keeps 99.31% at +/-4 px; ANN not tested but has no shift tolerance built in,0,15
+Overfitting / generalisation,10,B,Gap 1.93 pp vs 0.26 pp; val loss 0.086 vs 0.017,0,10
+Training time / compute,10,A,ANN ~34x less compute per image; CNN still trains in ~3 min,10,0
+Model size / simplicity,10,A,"567,434 vs 871,978 parameters",10,0
+TOTAL,100,B,,20,80

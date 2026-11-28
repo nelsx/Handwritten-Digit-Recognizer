@@ -1,0 +1,10 @@
+check,result,detail
+"ANN matrix total = 8,400",PASS,sum=8400
+"CNN matrix total = 8,400",PASS,sum=8400
+Same images per digit in both validation sets,PASS,"ANN=[827, 937, 835, 870, 814, 759, 827, 880, 813, 838] CNN=[827, 937, 835, 870, 814, 759, 827, 880, 813, 838]"
+ANN support matches its report,PASS,row sums vs support column
+ANN precision/recall/F1 from transcribed matrix match report (to 4 d.p.),PASS,largest difference = 0.000044
+ANN accuracy from matrix matches ann_metrics.json,PASS,0.977976 vs 0.977976
+CNN accuracy recomputed from val_predictions_cnn.csv matches metrics_cnn.json,PASS,0.995238 vs 0.995238
+CNN confusion matrix recomputed from predictions matches confusion_matrix.csv,PASS,cell by cell
+CNN val label distribution matches ANN support,PASS,"same 8,400 images (Set 2 split, seed 42)"

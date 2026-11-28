@@ -1,0 +1,60 @@
+File 3 of 4: Final Recommendation
+
+
+
+RECOMMENDATION
+---------------------------------------------------------------------------
+Use Model B, the CNN (cnn_final.keras from Task 4), as the final model for the
+Handwritten Digit Recognizer and in the Section 6 application.
+
+In one line: the CNN is right 99.52% of the time against the ANN's 97.80%. It makes 40
+mistakes instead of 185, is better on every digit, does not overfit, and stays above 98.8%
+accuracy even when digits are shifted or tilted. The ANN's only advantages, lower compute
+and a smaller size, make no practical difference at this scale.
+
+
+HEADLINE NUMBERS FOR THE FINAL REPORT
+---------------------------------------------------------------------------
+                         Model A (ANN)     Model B (CNN)  <- selected
+Validation accuracy      97.80%            99.52%
+Misclassified (of 8,400) 185               40
+Macro F1-score           0.9777            0.9953
+Train - val gap          1.93 points       0.26 points
+Parameters               567,434           871,978
+Training time            not recorded      3.2 min (Colab T4 GPU)
+Accuracy, 4-px shift     not tested        99.31%
+
+Suggested figures for the compiled report (all in 03_Figures):
+  Fig02 (error count), Fig03 (per-digit metrics), Fig05 (confusion matrices side by side),
+  Fig07 (overfitting), Fig10 (robustness), Fig11 (scorecard).
+
+
+NOTES FOR SECTION 6 (APPLICATION)
+---------------------------------------------------------------------------
+1. Load cnn_final.keras and feed it Set 2's preprocess_user_image() output, shape
+   (1, 28, 28, 1), values 0-1, light digit on a dark background. The augmentation layers
+   switch off automatically when predicting, so no extra code is needed.
+2. Show the confidence (the highest of the 10 probabilities) next to the prediction. When
+   it is below 0.90, show a "not sure, try drawing again" message. On the validation set the
+   CNN was 99.82% accurate when its confidence was 0.90 or higher, and most of its errors
+   had lower confidence.
+3. Test with real digits drawn by group members, especially 8 vs 9 and 1 vs 4, the CNN's
+   remaining weak spots.
+
+
+NOTES FOR SECTION 7 (DOCUMENTATION)
+---------------------------------------------------------------------------
+- Keep the ANN in the report as the baseline model. The contrast between the two models is
+  the main finding of the project: using the 2D image structure removed 78% of the errors.
+- State clearly that the ANN's training time and robustness were not measured.
+- Naming: in this folder "Model A" = ANN and "Model B" = CNN. Task 4's own files call
+  the CNN's internal versions A, B and C. The selected CNN is Task 4's "version C"
+  (C_deep_cnn_augmented). Please keep the names consistent in the final report.
+
+
+POSSIBLE FUTURE IMPROVEMENTS (optional, if time allows)
+---------------------------------------------------------------------------
+- Train the CNN for up to 50 epochs. Its best epoch was 29 of 30, so it was still improving
+  slightly.
+- Re-run the ANN notebook once with timing and the same shift/rotation test, so the
+  comparison becomes fully measured on every criterion.

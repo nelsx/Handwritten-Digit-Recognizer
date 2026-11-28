@@ -1,0 +1,9 @@
+family,variant,parameters,val_accuracy_%,train_val_gap_pp,selected_as
+ANN,"A: 1 hidden (128), no dropout",101770,97.1,2.86,
+ANN,"B: 2 hidden (256,128), no dropout",235146,97.7,2.29,
+ANN,"C: 2 hidden (256,128), dropout 0.3",235146,97.9,2.01,
+ANN,"D: 3 hidden (512,256,128), dropout 0.3 (baseline)",567434,97.8,1.93,Model A (final ANN)
+ANN,"E: 3 hidden (512,256,128), dropout 0.5",567434,97.65,1.7,
+CNN,v1: baseline CNN (1 conv),693962,98.476,1.446,
+CNN,v2: deeper CNN (2 blocks),871978,99.488,0.506,
+CNN,v3: deeper CNN + augmentation,871978,99.524,0.262,Model B (final CNN)

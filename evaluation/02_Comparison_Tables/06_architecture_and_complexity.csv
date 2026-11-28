@@ -1,0 +1,16 @@
+Property,Model A - ANN,Model B - CNN
+Type,Fully connected (Dense) network,Convolutional neural network
+Input format,"Flat vector (784,)","Image grid (28, 28, 1)"
+Layers (main),784 > 512 > 256 > 128 > 10,"2 conv blocks (32, 64 filters) > Dense 256 > 10"
+Hidden layers with weights,3,4 conv + 1 dense
+Total parameters,567434,871978
+Parameters in convolution layers,0,64800
+Parameters in dense layers,567434,805386
+"Approx. weights size (float32, MB)",2.27,3.49
+Saved model file,ann_mnist_model.keras (not handed over),"cnn_final.keras, 10.6 MB (incl. optimiser state)"
+"Compute per image (multiply-adds, forward pass)",566528,19094528
+Compute relative to ANN,1.0,33.7
+Uses spatial structure of image?,No,"Yes (local filters, weight sharing, pooling)"
+Built-in data augmentation?,No,"Yes (rotation +/-10 deg, zoom +/-10%, shift +/-10%)"
+Batch normalisation?,No,Yes
+Optimiser / loss / batch,Adam 1e-3 / sparse CE / 128,Adam 1e-3 / sparse CE / 128
